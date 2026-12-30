@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16121f">
+<title>MJH Tube</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <form id="searchForm"><input id="q" type="search" placeholder="Search or paste a YouTube link" aria-label="Search or paste a YouTube link"><button>Search</button></form>
+  <nav id="tabs"><button data-tab="home">Search / Home</button><button data-tab="youtube">YouTube</button><button data-tab="music">Music</button></nav>
+</header>
+<main id="view"></main>
+
+<section id="player" hidden>
+  <div class="bar"><button data-act="close">← Back</button><button data-act="menu" aria-label="Player settings">⋮</button></div>
+  <div id="stage"><div id="yt"></div></div>
+  <div class="controls">
+    <button data-act="play" id="playBtn">▶</button><span id="cur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span>
+    <button data-act="full" aria-label="Fullscreen">⛶</button>
+  </div>
+  <div class="info">
+    <h2 id="vTitle"></h2><p id="vMeta" class="muted"></p>
+    <div class="actions"><button data-act="audio" id="audioBtn">🎧 Audio focus</button><button data-act="download">⬇ Download</button><button data-act="share">↗ Share</button></div>
+    <details><summary>Description</summary><p id="vDesc"></p></details>
+  </div>
+</section>
+
+<footer><button data-nav="home">⌂<small>Home</small></button><button data-nav="files">⬇<small>Downloads</small></button><button data-nav="settings">⚙<small>Settings</small></button></footer>
+
+<div id="sheet" hidden><div class="panel" role="dialog" aria-modal="true"><button class="x" data-act="closeSheet" aria-label="Close">✕</button><div id="sheetBody"></div></div></div>
+<div id="ad" hidden role="dialog" aria-modal="true"><button class="x" id="adClose" disabled></button><p>Advertisement</p><div class="adbox">Your interstitial ad goes here</div></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
